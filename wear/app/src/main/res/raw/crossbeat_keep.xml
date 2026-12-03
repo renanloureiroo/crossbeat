@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource shrinking drops android_wear_capabilities because no code references it, and the
+     tools:keep in values/ is ignored; without it the Data Layer never sees the app (docs/protocolo.md). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@array/android_wear_capabilities" />
