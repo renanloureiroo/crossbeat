@@ -10,7 +10,7 @@ flowchart LR
         GW[Galaxy Wearable<br/>Samsung Health]
         AB[android-bridge<br/><i>Kotlin</i>]
     end
-    subgraph Watch["Galaxy Watch 8 · Wear OS 6"]
+    subgraph Watch["Galaxy Watch 8 · Wear OS 7"]
         CW[Crossbeat Wear<br/><i>Kotlin + Compose</i>]
         HS[Health Services]
     end
@@ -69,10 +69,11 @@ Existe porque alguns dados de saúde **não estão disponíveis para apps de ter
 - Lê os dados pelo **Samsung Health Data SDK** (Android).
 - Envia ao relógio pela **Wearable Data Layer API** (`DataClient`/`MessageClient`).
 - Roda com WorkManager, com sincronização incremental por data da última leitura.
+- Usa o mesmo `applicationId` do relógio (`com.renanloureiroo.crossbeat`), exigência da Data Layer ([ADR 0007](adr/0007-mesmo-application-id-no-relogio-e-na-bridge.md)).
 
 ### `protocol/`
 
-Definição do serviço GATT do Crossbeat: UUIDs, framing com chunking pelo MTU e mensagens protobuf versionadas. É a fonte da verdade compartilhada entre `wear/` e `ios/`. Ver [protocolo.md](protocolo.md).
+Definição do serviço GATT do Crossbeat: UUIDs, framing com chunking pelo MTU e mensagens protobuf versionadas, usadas também na Data Layer entre a bridge e o relógio. É a fonte da verdade compartilhada entre `wear/`, `ios/` e `android-bridge/`, com vetores de teste comuns ([ADR 0006](adr/0006-codec-do-protocolo.md)). Ver [protocolo.md](protocolo.md).
 
 ## Fluxos
 
@@ -115,7 +116,7 @@ sequenceDiagram
     Note over W: Health Services (FC, passos, calorias...)
     SH->>B: Health Data SDK (sono, SpO2, treinos)
     B->>W: Data Layer
-    W->>W: Fila local (Room) com syncId/version
+    W->>W: Fila local (SQLite) com syncId/version
     W->>I: Serviço GATT Crossbeat (HealthBatch)
     I->>HK: save com HKMetadataKeySyncIdentifier/Version
     I-->>W: Ack(ids)
@@ -124,23 +125,23 @@ sequenceDiagram
 
 O relógio mantém uma **fila persistente**: dados que chegam enquanto o iPhone está fora de alcance são enviados depois. O iOS confirma cada lote, e só então o item sai da fila.
 
-## Questão em aberto: quem inicia a conexão com o iPhone
+## Conexão com o iPhone: o relógio inicia
 
-Os papéis de **GATT** (cliente/servidor) são independentes dos papéis de **enlace** (central/peripheral). O relógio sempre é **GATT client** do ANCS e do AMS. O que está em aberto é quem inicia a conexão:
+Os papéis de **GATT** (cliente/servidor) são independentes dos papéis de **enlace** (central/peripheral). O relógio sempre é **GATT client** do ANCS e do AMS. Quem inicia a conexão foi decidido na [ADR 0005](adr/0005-iniciador-da-conexao-com-o-iphone.md), com base na [validação em hardware](../specs/001-dual-link-validation/evidence/verdict.md):
 
-| Opção | Como funciona | Implicação |
-|---|---|---|
-| **A. Relógio como peripheral** | O relógio anuncia com *service solicitation* do ANCS; o iPhone conecta e faz o bond | Padrão usado por acessórios ANCS. Exige que algo no iPhone inicie a conexão: o app Crossbeat iOS ou, em testes, uma ferramenta como nRF Connect/LightBlue |
-| **B. Relógio como central** | O relógio escaneia e conecta no iPhone | O iPhone não anuncia sozinho; só anuncia se houver um app em modo peripheral (o próprio Crossbeat iOS) |
+- **O relógio é central.** Ele escaneia pelo serviço que o app Crossbeat iOS anuncia, conecta, faz o bond e assina o ANCS. Depois do bond, reconecta com `connectGatt(autoConnect=true)` ao iPhone pareado.
+- **O app iOS é necessário desde o MVP.** Ele anuncia o serviço do Crossbeat em modo `bluetooth-peripheral`, com *state restoration*. O primeiro pareamento é feito com o app aberto.
+- **Depois do pareamento, o iOS pede a permissão de compartilhar notificações.** O relógio reconecta, ou refaz as assinaturas do ANCS, depois dessa autorização.
+- As notificações e a música continuam vindo do ANCS e do AMS, sem lógica no app iOS.
 
-Nas duas opções, é provável que **mesmo o MVP precise de um app iOS mínimo** para estabelecer e manter o link (reconexão em background, state restoration). As notificações e a música continuam vindo do ANCS e do AMS, sem lógica no app iOS. A escolha entre A e B depende de testes no hardware e será registrada numa ADR.
+A forma inversa (o relógio anuncia com *service solicitation* do ANCS e o iPhone conecta) também é possível no Galaxy Watch 8, mesmo conectado ao Android, e fica como alternativa se o app iOS em segundo plano não sustentar a reconexão.
 
 ## Persistência
 
 | Onde | O quê |
 |---|---|
-| Relógio (Room/DataStore) | Bond e identificador do iPhone, filtros por app, fila de saúde, último sync |
-| iOS (UserDefaults/SwiftData) | Configurações, histórico de sync |
+| Relógio (SQLite/DataStore) | Bond e identificador do iPhone, nomes dos apps do iPhone, filtros por app, contatos, fila de saúde, último sync |
+| iOS (UserDefaults) | Fonte por tipo de dado, grupo de contatos, apps vistos, histórico de sync |
 | Android bridge (DataStore) | Marca d'água da última leitura por tipo de dado |
 
 ## Segurança e privacidade

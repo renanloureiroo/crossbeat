@@ -17,3 +17,6 @@
 - [0002: Conexão dupla via BLE](adr/0002-conexao-dupla-ble.md)
 - [0003: Apps nativos](adr/0003-apps-nativos.md)
 - [0004: O relógio como hub, sem servidor](adr/0004-relogio-como-hub.md)
+- [0005: O relógio inicia a conexão com o iPhone](adr/0005-iniciador-da-conexao-com-o-iphone.md)
+- [0006: Wire no Kotlin, codec próprio no Swift e vetores de teste comuns](adr/0006-codec-do-protocolo.md)
+- [0007: O relógio e a bridge usam o mesmo applicationId](adr/0007-mesmo-application-id-no-relogio-e-na-bridge.md)

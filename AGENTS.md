@@ -4,7 +4,7 @@ Contexto para agentes de IA (Claude Code, Codex, Cursor etc.) que trabalham nest
 
 ## O projeto
 
-Crossbeat: app para usar o Galaxy Watch 8 (Wear OS 6) com iPhone e Android ao mesmo tempo. Leia primeiro [README.md](README.md) e [docs/arquitetura.md](docs/arquitetura.md).
+Crossbeat: app para usar o Galaxy Watch 8 (Wear OS 7) com iPhone e Android ao mesmo tempo. Leia primeiro [README.md](README.md) e [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Regras
 

@@ -42,13 +42,18 @@ adb logcat -s Crossbeat:* BluetoothGatt:* BtGatt.GattService:*
 ## Android (`android-bridge/`)
 
 - Android Studio e JDK 17.
+- O relógio e a bridge precisam ser assinados com a mesma chave (a de debug da mesma máquina serve), senão a Data Layer não entrega as mensagens ([ADR 0007](adr/0007-mesmo-application-id-no-relogio-e-na-bridge.md)).
 - Samsung Health Data SDK: para ler dados durante o desenvolvimento, ative o **Developer Mode for Data Read** no Samsung Health. Para distribuir o app, é necessária aprovação da Samsung.
 
 ## Protocolo (`protocol/`)
 
-- `protoc` ou o plugin de protobuf do Gradle para Kotlin.
-- `swift-protobuf` para Swift.
-- O código gerado não é versionado (`protocol/gen/`).
+- Não é preciso instalar o `protoc`: o plugin do Wire gera o Kotlin no build do `wear/` e do `android-bridge/`, e o Swift é escrito à mão no `ios/CrossbeatKit` ([ADR 0006](adr/0006-codec-do-protocolo.md)).
+- Depois de mudar o `.proto`, atualize os vetores (`python3 -I protocol/tools/gen_vectors.py > protocol/testvectors/vectors.json`) e rode os testes dos dois lados:
+
+```bash
+(cd wear && ./gradlew :app:testDebugUnitTest)
+(cd ios/CrossbeatKit && swift test)
+```
 
 ## Fluxo de trabalho
 
