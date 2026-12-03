@@ -7,7 +7,9 @@ package dev.crossbeat.wear.channel
  * ver (1) | flags (1) | msg_id (u16 LE) | idx (1) | total (1) | payload chunk
  * ```
  *
- * The chunk size is `ATT_MTU - 9` (3 bytes of ATT header plus the 6-byte frame header).
+ * The chunk size is `ATT_MTU - 9` (3 bytes of ATT header plus the 6-byte frame header), and a
+ * frame never exceeds [MAX_ATTRIBUTE_LENGTH]: Android 14+ negotiates an ATT_MTU of 517 whatever the
+ * app asks for, and a write longer than 512 bytes is refused.
  */
 object Framing {
     const val VERSION: Int = 1
@@ -15,6 +17,9 @@ object Framing {
     const val ATT_OVERHEAD: Int = 3
     const val MAX_CHUNKS: Int = 255
     const val MIN_ATT_MTU: Int = 23
+
+    /** Longest value of a GATT attribute (Bluetooth Core, Vol 3, Part F, 3.2.9). */
+    const val MAX_ATTRIBUTE_LENGTH: Int = 512
 
     /** One parsed frame. [chunk] is a copy of the payload slice. */
     class Frame(
@@ -27,7 +32,8 @@ object Framing {
     )
 
     /** Payload bytes that fit in one frame for [attMtu]. */
-    fun chunkSize(attMtu: Int): Int = attMtu.coerceAtLeast(MIN_ATT_MTU) - ATT_OVERHEAD - HEADER_SIZE
+    fun chunkSize(attMtu: Int): Int =
+        (attMtu.coerceAtLeast(MIN_ATT_MTU) - ATT_OVERHEAD).coerceAtMost(MAX_ATTRIBUTE_LENGTH) - HEADER_SIZE
 
     /**
      * Splits [payload] (a serialized Envelope) into frames for [attMtu].

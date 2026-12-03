@@ -36,6 +36,17 @@ class FramingTest {
     }
 
     @Test
+    fun framesNeverExceedTheLongestAttributeValue() {
+        // Android 14+ always negotiates 517; a 514-byte write would be refused.
+        assertEquals(506, Framing.chunkSize(515))
+        assertEquals(506, Framing.chunkSize(517))
+        assertEquals(506, Framing.chunkSize(527))
+        val frames = Framing.split(ByteArray(4000) { it.toByte() }, msgId = 1, attMtu = 517)
+        assertEquals(8, frames.size)
+        assertEquals(512, frames.maxOf { it.size })
+    }
+
+    @Test
     fun emptyPayloadIsOneFrame() {
         val frames = Framing.split(ByteArray(0), msgId = 7, attMtu = 23)
         assertEquals(listOf("010007000001"), frames.map { it.toHex() })

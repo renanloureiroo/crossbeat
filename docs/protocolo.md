@@ -72,11 +72,11 @@ As mensagens podem ser maiores que o MTU negociado. Cada `Envelope` serializado 
 | `msg_id` | 2 bytes | Identificador da mensagem, rolante por emissor (0 a 65535) |
 | `idx` | 1 byte | Índice do chunk (0-based) |
 | `total` | 1 byte | Total de chunks (1 a 255) |
-| `payload` | até ATT_MTU − 3 − 6 | Fatia do `Envelope` serializado |
+| `payload` | até min(ATT_MTU − 3, 512) − 6 | Fatia do `Envelope` serializado |
 
 Regras:
 
-- O tamanho do chunk é `ATT_MTU − 9`. No relógio, `ATT_MTU` é o valor devolvido por `onMtuChanged` (o relógio pede 247). No iOS, o tamanho máximo de uma notificação é `CBCentral.maximumUpdateValueLength`, e o chunk é esse valor menos 6.
+- O tamanho do chunk é `ATT_MTU − 9`, e um frame nunca passa de **512 bytes**, o maior valor de um atributo GATT (chunk de no máximo 506). No relógio, `ATT_MTU` é o valor devolvido por `onMtuChanged`: o relógio pede 247, mas o Android 14 ou superior negocia 517 seja qual for o pedido, e sem o limite o frame teria 514 bytes e a escrita seria recusada. No iOS, o tamanho máximo de uma notificação é `CBCentral.maximumUpdateValueLength`, e o chunk é esse valor menos 6.
 - Uma mensagem tem no máximo 255 chunks. O emissor divide lotes grandes (saúde, contatos) em várias mensagens.
 - O receptor remonta por `msg_id`, aceita chunks fora de ordem e descarta uma remontagem incompleta depois de **10 segundos** sem chunk novo. Um frame com o mesmo `msg_id` reinicia a remontagem (o emissor reaproveitou o id) quando o `total` é diferente do da remontagem em curso, ou quando o `idx` dele já foi recebido.
 - Frames com `ver` desconhecido são descartados.

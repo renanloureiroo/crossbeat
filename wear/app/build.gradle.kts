@@ -25,8 +25,8 @@ android {
         targetSdk = 37
         // The watch and the phone app share one applicationId on Google Play, so their version
         // codes must differ: the watch uses 100000 + n.
-        versionCode = 100004
-        versionName = "0.1.3"
+        versionCode = 100005
+        versionName = "0.1.4"
     }
 
     signingConfigs {

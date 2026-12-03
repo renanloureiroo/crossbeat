@@ -76,6 +76,7 @@ struct FramingTests {
     @Test func iosChunkSize() {
         #expect(Framing.chunkSize(maximumUpdateValueLength: 182) == 176)
         #expect(Framing.chunkSize(attMtu: 247) == 238)
+        #expect(Framing.chunkSize(attMtu: 517) == 506)
     }
 
     @Test func splitLimits() throws {

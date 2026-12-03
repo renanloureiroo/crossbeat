@@ -42,8 +42,12 @@ public enum Framing {
     public static let headerSize = 6
     public static let maxChunks = 255
 
-    /// Chunk size for a given ATT MTU: `ATT_MTU - 3 (ATT header) - 6 (frame header)`.
-    public static func chunkSize(attMtu: Int) -> Int { attMtu - 3 - headerSize }
+    /// Longest value of a GATT attribute; a frame is never longer than this.
+    public static let maxAttributeLength = 512
+
+    /// Chunk size for a given ATT MTU: `ATT_MTU - 3 (ATT header) - 6 (frame header)`, with the
+    /// frame capped at `maxAttributeLength`.
+    public static func chunkSize(attMtu: Int) -> Int { min(attMtu - 3, maxAttributeLength) - headerSize }
 
     /// Chunk size on iOS: `CBCentral.maximumUpdateValueLength - 6`.
     public static func chunkSize(maximumUpdateValueLength: Int) -> Int { maximumUpdateValueLength - headerSize }
