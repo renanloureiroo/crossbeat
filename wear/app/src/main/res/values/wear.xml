@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@array/android_wear_capabilities">
+    <!-- Data Layer capability looked up by android-bridge (docs/protocolo.md). -->
+    <string-array name="android_wear_capabilities">
+        <item>crossbeat_wear</item>
+    </string-array>
+</resources>
