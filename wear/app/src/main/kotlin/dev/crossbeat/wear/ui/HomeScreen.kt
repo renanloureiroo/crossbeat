@@ -1,8 +1,7 @@
 package dev.crossbeat.wear.ui
 
-import android.content.Intent
 import android.os.Build
-import android.provider.Settings
+import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +18,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -57,11 +55,8 @@ fun HomeScreen(onNavigate: (String) -> Unit) {
         fullScreenAllowed = fullScreenAllowed,
         onNavigate = onNavigate,
         onAllowCallScreen = {
-            // The button only exists on Android 14+, where full-screen intents became restricted.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                context.startActivity(
-                    Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, "package:${context.packageName}".toUri()),
-                )
+            if (!Permissions.openCallScreenSettings(context)) {
+                Toast.makeText(context, R.string.error_call_screen_settings, Toast.LENGTH_LONG).show()
             }
         },
     )

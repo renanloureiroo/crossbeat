@@ -32,6 +32,7 @@
     <string name="action_allow">Permitir</string>
     <string name="action_grant_permissions">Conceder permissões</string>
     <string name="action_allow_call_screen">Permitir tela de chamada</string>
+    <string name="error_call_screen_settings">Este relógio não tem a tela de ajustes para isso.</string>
     <string name="action_search_again">Procurar de novo</string>
     <string name="action_forget">Esquecer</string>
     <string name="action_cancel">Cancelar</string>
