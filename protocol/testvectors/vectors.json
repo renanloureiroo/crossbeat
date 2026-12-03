@@ -1,0 +1,269 @@
+{
+  "protocol": "crossbeat.v1",
+  "framing_version": 1,
+  "messages": [
+    {
+      "name": "hello",
+      "description": "Envelope v1 with Hello",
+      "value": {
+        "protocol_version": 1,
+        "hello": {
+          "app_version": "1.0.0",
+          "supported_versions": [
+            1
+          ],
+          "capabilities": [
+            "CAPABILITY_HEALTH",
+            "CAPABILITY_FIND_DEVICE",
+            "CAPABILITY_CONTACTS",
+            "CAPABILITY_NOTIFICATION_FILTER"
+          ],
+          "device_name": "Galaxy Watch8"
+        }
+      },
+      "hex": "0801521f0a05312e302e301201011a0401020405220d47616c61787920576174636838"
+    },
+    {
+      "name": "device_status",
+      "description": "DeviceStatus 87% charging",
+      "value": {
+        "protocol_version": 1,
+        "device_status": {
+          "battery_percent": 87,
+          "charging": true
+        }
+      },
+      "hex": "08015a0408571001"
+    },
+    {
+      "name": "health_batch",
+      "description": "HealthBatch with a heart rate sample, a deep-sleep sample and a running workout",
+      "value": {
+        "protocol_version": 1,
+        "health_batch": {
+          "samples": [
+            {
+              "sync_id": "hs:1:1764230400000:1764230460000",
+              "sync_version": 1,
+              "type": "HEALTH_TYPE_HEART_RATE",
+              "start_epoch_ms": 1764230400000,
+              "end_epoch_ms": 1764230460000,
+              "value": 72.0,
+              "unit": "count/min",
+              "source": "SOURCE_WATCH_HEALTH_SERVICES"
+            },
+            {
+              "sync_id": "sh:6:1764201600000:1764203400000",
+              "sync_version": 2,
+              "type": "HEALTH_TYPE_SLEEP_STAGE",
+              "start_epoch_ms": 1764201600000,
+              "end_epoch_ms": 1764203400000,
+              "value": 3.0,
+              "unit": "",
+              "source": "SOURCE_SAMSUNG_HEALTH"
+            }
+          ],
+          "workouts": [
+            {
+              "sync_id": "sh:w:1764150000000",
+              "sync_version": 1,
+              "type": "WORKOUT_TYPE_RUNNING",
+              "start_epoch_ms": 1764150000000,
+              "end_epoch_ms": 1764151800000,
+              "active_calories_kcal": 312.5,
+              "distance_m": 5012.25,
+              "source": "SOURCE_SAMSUNG_HEALTH"
+            }
+          ]
+        }
+      },
+      "hex": "0801a201c9010a4a0a2068733a313a313736343233303430303030303a3137363432333034363030303010011801208090cea2ac3328e0e4d1a2ac333100000000000052403a09636f756e742f6d696e40010a3f0a2073683a363a313736343230313630303030303a31373634323033343030303030100218062080a8f094ac3328c096de95ac333100000000000008404002123a0a1273683a773a31373634313530303030303030100118022080f3a2fcab3328c0e190fdab3331000000000088734039000000004094b3404002"
+    },
+    {
+      "name": "health_ack",
+      "description": "HealthAck for two ids",
+      "value": {
+        "protocol_version": 1,
+        "health_ack": {
+          "sync_ids": [
+            "hs:1:1764230400000:1764230460000",
+            "sh:w:1764150000000"
+          ]
+        }
+      },
+      "hex": "0801aa01360a2068733a313a313736343233303430303030303a313736343233303436303030300a1273683a773a31373634313530303030303030"
+    },
+    {
+      "name": "find_device_ring",
+      "description": "FindDevice ring=true",
+      "value": {
+        "protocol_version": 1,
+        "find_device": {
+          "ring": true
+        }
+      },
+      "hex": "0801f201020801"
+    },
+    {
+      "name": "find_device_stop",
+      "description": "FindDevice ring=false (empty sub-message)",
+      "value": {
+        "protocol_version": 1,
+        "find_device": {}
+      },
+      "hex": "0801f20100"
+    },
+    {
+      "name": "camera_command",
+      "description": "CameraCommand CAPTURE with 3 s timer",
+      "value": {
+        "protocol_version": 1,
+        "camera_command": {
+          "action": "CAMERA_ACTION_CAPTURE",
+          "timer_seconds": 3
+        }
+      },
+      "hex": "0801c2020408021003"
+    },
+    {
+      "name": "camera_state",
+      "description": "CameraState ready, back camera, saved, 4-byte thumbnail",
+      "value": {
+        "protocol_version": 1,
+        "camera_state": {
+          "ready": true,
+          "last_result": "CAMERA_RESULT_SAVED",
+          "thumbnail_jpeg_hex": "ffd8ffd9"
+        }
+      },
+      "hex": "0801ca020a080118012204ffd8ffd9"
+    },
+    {
+      "name": "camera_preview_on",
+      "description": "CameraCommand PREVIEW_ON",
+      "value": {
+        "protocol_version": 1,
+        "camera_command": {
+          "action": "CAMERA_ACTION_PREVIEW_ON"
+        }
+      },
+      "hex": "0801c202020805"
+    },
+    {
+      "name": "camera_preview",
+      "description": "CameraPreview frame 7 with a 4-byte JPEG",
+      "value": {
+        "protocol_version": 1,
+        "camera_preview": {
+          "jpeg_hex": "ffd8ffd9",
+          "sequence": 7
+        }
+      },
+      "hex": "0801d202080a04ffd8ffd91007"
+    },
+    {
+      "name": "contacts_request",
+      "description": "Empty ContactsRequest",
+      "value": {
+        "protocol_version": 1,
+        "contacts_request": {}
+      },
+      "hex": "0801920300"
+    },
+    {
+      "name": "contacts_list",
+      "description": "ContactsList with one contact (UTF-8 name), last page",
+      "value": {
+        "protocol_version": 1,
+        "contacts_list": {
+          "contacts": [
+            {
+              "id": "ABC-1",
+              "display_name": "Mãe",
+              "phones": [
+                {
+                  "label": "mobile",
+                  "number": "+55 11 91234-5678"
+                }
+              ]
+            }
+          ],
+          "last": true
+        }
+      },
+      "hex": "08019a032e0a2a0a054142432d3112044dc3a3651a1b0a066d6f62696c6512112b35352031312039313233342d353637381001"
+    },
+    {
+      "name": "call_contact",
+      "description": "CallContact",
+      "value": {
+        "protocol_version": 1,
+        "call_contact": {
+          "contact_id": "ABC-1",
+          "number": "+55 11 91234-5678"
+        }
+      },
+      "hex": "0801a2031a0a054142432d3112112b35352031312039313233342d35363738"
+    },
+    {
+      "name": "app_catalog",
+      "description": "AppCatalog with two apps, the second muted",
+      "value": {
+        "protocol_version": 1,
+        "app_catalog": {
+          "apps": [
+            {
+              "app_id": "net.whatsapp.WhatsApp",
+              "display_name": "WhatsApp"
+            },
+            {
+              "app_id": "com.apple.MobileSMS",
+              "display_name": "Mensagens",
+              "muted": true
+            }
+          ]
+        }
+      },
+      "hex": "0801e203470a210a156e65742e77686174736170702e5768617473417070120857686174734170700a220a13636f6d2e6170706c652e4d6f62696c65534d5312094d656e736167656e731801"
+    },
+    {
+      "name": "notification_filter",
+      "description": "NotificationFilter muting one app",
+      "value": {
+        "protocol_version": 1,
+        "notification_filter": {
+          "muted_app_ids": [
+            "com.apple.MobileSMS"
+          ]
+        }
+      },
+      "hex": "0801ea03150a13636f6d2e6170706c652e4d6f62696c65534d53"
+    }
+  ],
+  "framing": [
+    {
+      "name": "hello_mtu23",
+      "description": "The 'hello' vector split for ATT MTU 23 (14-byte chunks), msg_id 0x0102, flags 0",
+      "att_mtu": 23,
+      "msg_id": 258,
+      "flags": 0,
+      "payload_hex": "0801521f0a05312e302e301201011a0401020405220d47616c61787920576174636838",
+      "frames_hex": [
+        "0100020100030801521f0a05312e302e30120101",
+        "0100020101031a0401020405220d47616c617879",
+        "01000201020320576174636838"
+      ]
+    },
+    {
+      "name": "find_device_mtu185",
+      "description": "Single-frame message at ATT MTU 185",
+      "att_mtu": 185,
+      "msg_id": 65535,
+      "flags": 0,
+      "payload_hex": "0801f201020801",
+      "frames_hex": [
+        "0100ffff00010801f201020801"
+      ]
+    }
+  ]
+}

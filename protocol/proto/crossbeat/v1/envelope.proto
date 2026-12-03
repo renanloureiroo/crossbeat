@@ -1,4 +1,5 @@
-// RASCUNHO: ainda pode mudar (ver docs/protocolo.md).
+// Crossbeat protocol v1. Source of truth shared by wear/, ios/ and android-bridge/.
+// Rules (docs/protocolo.md): new fields are always optional; removed field numbers are reserved.
 syntax = "proto3";
 
 package crossbeat.v1;
@@ -6,20 +7,43 @@ package crossbeat.v1;
 option java_package = "dev.crossbeat.protocol.v1";
 option swift_prefix = "CB";
 
+// Every frame payload on the Crossbeat GATT service and every Data Layer message
+// between android-bridge and the watch carries exactly one Envelope.
 message Envelope {
   uint32 protocol_version = 1;
   oneof body {
     Hello hello = 10;
+    DeviceStatus device_status = 11;
+
     HealthBatch health_batch = 20;
     HealthAck health_ack = 21;
+
     FindDevice find_device = 30;
+
+    CameraCommand camera_command = 40;
+    CameraState camera_state = 41;
+    CameraPreview camera_preview = 42;
+
+    ContactsRequest contacts_request = 50;
+    ContactsList contacts_list = 51;
+    CallContact call_contact = 52;
+
+    AppCatalog app_catalog = 60;
+    NotificationFilter notification_filter = 61;
   }
 }
 
+// ---------------------------------------------------------------------------
+// Handshake and status
+// ---------------------------------------------------------------------------
+
+// Sent by both sides right after the Crossbeat service is ready.
 message Hello {
   string app_version = 1;
-  repeated uint32 supported_versions = 2;
-  repeated Capability capabilities = 3;
+  // Explicitly packed: proto3's default, stated so every encoder (Wire included) writes the same bytes.
+  repeated uint32 supported_versions = 2 [packed = true];
+  repeated Capability capabilities = 3 [packed = true];
+  string device_name = 4;
 }
 
 enum Capability {
@@ -27,10 +51,23 @@ enum Capability {
   CAPABILITY_HEALTH = 1;
   CAPABILITY_FIND_DEVICE = 2;
   CAPABILITY_CAMERA = 3;
+  CAPABILITY_CONTACTS = 4;
+  CAPABILITY_NOTIFICATION_FILTER = 5;
 }
+
+// Battery of the sender. Either side may send it at any time.
+message DeviceStatus {
+  uint32 battery_percent = 1;  // 0..100
+  bool charging = 2;
+}
+
+// ---------------------------------------------------------------------------
+// Health (watch -> iOS; android-bridge -> watch over the Data Layer)
+// ---------------------------------------------------------------------------
 
 message HealthBatch {
   repeated HealthSample samples = 1;
+  repeated Workout workouts = 2;
 }
 
 message HealthSample {
@@ -39,20 +76,30 @@ message HealthSample {
   HealthType type = 3;
   int64 start_epoch_ms = 4;
   int64 end_epoch_ms = 5;
+  // Quantity in the canonical unit of the type (see docs/protocolo.md).
+  // For HEALTH_TYPE_SLEEP_STAGE it is the SleepStage number.
   double value = 6;
-  string unit = 7;
+  string unit = 7;          // informative only; the canonical unit is implied by the type
   Source source = 8;
 }
 
 enum HealthType {
   HEALTH_TYPE_UNSPECIFIED = 0;
-  HEALTH_TYPE_HEART_RATE = 1;
-  HEALTH_TYPE_STEPS = 2;
-  HEALTH_TYPE_ACTIVE_CALORIES = 3;
-  HEALTH_TYPE_DISTANCE = 4;
-  HEALTH_TYPE_FLOORS = 5;
-  HEALTH_TYPE_SLEEP_STAGE = 6;
-  HEALTH_TYPE_SPO2 = 7;
+  HEALTH_TYPE_HEART_RATE = 1;       // count/min
+  HEALTH_TYPE_STEPS = 2;            // count
+  HEALTH_TYPE_ACTIVE_CALORIES = 3;  // kcal
+  HEALTH_TYPE_DISTANCE = 4;         // m
+  HEALTH_TYPE_FLOORS = 5;           // count
+  HEALTH_TYPE_SLEEP_STAGE = 6;      // SleepStage
+  HEALTH_TYPE_SPO2 = 7;             // fraction 0..1
+}
+
+enum SleepStage {
+  SLEEP_STAGE_UNSPECIFIED = 0;
+  SLEEP_STAGE_AWAKE = 1;
+  SLEEP_STAGE_LIGHT = 2;  // -> HealthKit asleepCore
+  SLEEP_STAGE_DEEP = 3;
+  SLEEP_STAGE_REM = 4;
 }
 
 enum Source {
@@ -61,10 +108,131 @@ enum Source {
   SOURCE_SAMSUNG_HEALTH = 2;
 }
 
+message Workout {
+  string sync_id = 1;
+  uint32 sync_version = 2;
+  WorkoutType type = 3;
+  int64 start_epoch_ms = 4;
+  int64 end_epoch_ms = 5;
+  double active_calories_kcal = 6;
+  double distance_m = 7;
+  Source source = 8;
+}
+
+enum WorkoutType {
+  WORKOUT_TYPE_UNSPECIFIED = 0;  // -> HKWorkoutActivityType.other
+  WORKOUT_TYPE_WALKING = 1;
+  WORKOUT_TYPE_RUNNING = 2;
+  WORKOUT_TYPE_CYCLING = 3;
+  WORKOUT_TYPE_SWIMMING = 4;
+  WORKOUT_TYPE_STRENGTH = 5;
+  WORKOUT_TYPE_YOGA = 6;
+  WORKOUT_TYPE_HIKING = 7;
+  WORKOUT_TYPE_ELLIPTICAL = 8;
+  WORKOUT_TYPE_ROWING = 9;
+}
+
+// Confirms that every listed sync_id (samples and workouts) was durably stored by the receiver.
 message HealthAck {
   repeated string sync_ids = 1;
 }
 
+// ---------------------------------------------------------------------------
+// Find device (both directions: the receiver rings)
+// ---------------------------------------------------------------------------
+
 message FindDevice {
-  bool ring = 1;
+  bool ring = 1;  // true starts ringing, false stops
+}
+
+// ---------------------------------------------------------------------------
+// Camera remote (watch -> iOS command, iOS -> watch state)
+// ---------------------------------------------------------------------------
+
+message CameraCommand {
+  CameraAction action = 1;
+  uint32 timer_seconds = 2;  // CAPTURE only; 0 = immediate
+}
+
+enum CameraAction {
+  CAMERA_ACTION_UNSPECIFIED = 0;
+  CAMERA_ACTION_OPEN = 1;
+  CAMERA_ACTION_CAPTURE = 2;
+  CAMERA_ACTION_SWITCH = 3;  // front/back
+  CAMERA_ACTION_CLOSE = 4;
+  CAMERA_ACTION_PREVIEW_ON = 5;   // the watch is showing the camera screen: stream CameraPreview
+  CAMERA_ACTION_PREVIEW_OFF = 6;
+}
+
+message CameraState {
+  bool ready = 1;               // the iPhone app shows the camera and can capture
+  bool front = 2;
+  CameraResult last_result = 3;
+  bytes thumbnail_jpeg = 4;     // optional, small (<= 8 KiB)
+}
+
+// One live viewfinder frame of the Crossbeat camera (iOS -> watch), sent only between
+// PREVIEW_ON and PREVIEW_OFF. Best effort: the sender drops frames instead of queueing them.
+message CameraPreview {
+  bytes jpeg = 1;       // square, at most 240 px a side and 5 KiB
+  uint32 sequence = 2;  // increases by one per frame sent; the watch ignores older ones
+}
+
+enum CameraResult {
+  CAMERA_RESULT_UNSPECIFIED = 0;
+  CAMERA_RESULT_SAVED = 1;
+  CAMERA_RESULT_FAILED = 2;
+  CAMERA_RESULT_NOT_AUTHORIZED = 3;
+  CAMERA_RESULT_APP_NOT_ACTIVE = 4;  // iOS only allows the camera in the foreground
+}
+
+// ---------------------------------------------------------------------------
+// Contacts (watch -> iOS request, iOS -> watch list)
+// ---------------------------------------------------------------------------
+
+message ContactsRequest {}
+
+// A reply may span several messages (at most 20 contacts each). The watch collects
+// them and replaces its list when the one with last = true arrives.
+message ContactsList {
+  repeated Contact contacts = 1;
+  bool last = 2;
+}
+
+message Contact {
+  string id = 1;  // CNContact.identifier
+  string display_name = 2;
+  repeated PhoneNumber phones = 3;
+}
+
+message PhoneNumber {
+  string label = 1;
+  string number = 2;
+}
+
+// Asks the iPhone to start a call. iOS does not allow a background app to dial,
+// so the iPhone shows a notification that starts the call when tapped.
+message CallContact {
+  string contact_id = 1;
+  string number = 2;
+}
+
+// ---------------------------------------------------------------------------
+// Notification filter (watch -> iOS catalog, iOS -> watch filter)
+// ---------------------------------------------------------------------------
+
+// Apps the watch has seen through ANCS, so the iPhone app can list them.
+message AppCatalog {
+  repeated AppInfo apps = 1;
+}
+
+message AppInfo {
+  string app_id = 1;        // ANCS AppIdentifier (bundle id)
+  string display_name = 2;  // ANCS DisplayName
+  bool muted = 3;           // current state on the watch, which owns the muted list
+}
+
+// Full replacement of the muted list. The watch drops ANCS notifications from these apps.
+message NotificationFilter {
+  repeated string muted_app_ids = 1;
 }
