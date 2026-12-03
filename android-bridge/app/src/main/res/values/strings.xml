@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt-BR">
+    <string name="app_name">Crossbeat Bridge</string>
+
+    <!-- Status card: headline -->
+    <string name="status_ready_title">Tudo pronto</string>
+    <string name="status_ready_body">Sincroniza sozinha a cada hora</string>
+    <string name="status_checking_title">Verificando…</string>
+    <string name="status_checking_body">Samsung Health e relógio</string>
+    <string name="status_attention_title">Falta resolver</string>
+    <string name="status_attention_body">Veja os avisos abaixo</string>
+    <string name="status_sdk_missing_title">SDK ausente</string>
+    <string name="status_sdk_missing_body">Compilado sem o Samsung Health Data SDK</string>
+
+    <!-- Status card: rows -->
+    <string name="row_samsung_health">Samsung Health</string>
+    <string name="row_permissions">Permissões</string>
+    <string name="row_watch">Relógio</string>
+    <string name="value_checking">Verificando…</string>
+    <string name="sdk_value_available">Disponível</string>
+    <string name="sdk_value_missing">SDK ausente</string>
+    <string name="sdk_value_not_installed">Não instalado</string>
+    <string name="sdk_value_outdated">Desatualizado</string>
+    <string name="sdk_value_disabled">Desativado</string>
+    <string name="sdk_value_not_initialized">Não configurado</string>
+    <string name="sdk_value_error">Sem resposta</string>
+    <string name="permissions_all_granted">Permitidas</string>
+    <string name="permissions_count">%1$d de %2$d</string>
+    <string name="watch_value_reachable">Ao alcance</string>
+    <string name="watch_value_unreachable">Fora de alcance</string>
+
+    <!-- Notice: SDK missing -->
+    <string name="sdk_missing_title">Samsung Health Data SDK ausente</string>
+    <string name="sdk_missing_body">Este app foi compilado sem o Samsung Health Data SDK. A licença da Samsung não permite distribuir o SDK, então é preciso baixá-lo e compilar de novo:</string>
+    <string name="sdk_missing_step_download">1. Baixe o Samsung Health Data SDK em developer.samsung.com (Samsung Health → Data SDK).</string>
+    <string name="sdk_missing_step_libs">2. Copie o arquivo samsung-health-data-api-*.aar para android-bridge/app/libs/.</string>
+    <string name="sdk_missing_step_build">3. Compile e instale de novo (veja o README da android-bridge).</string>
+    <string name="sdk_missing_step_dev_mode">4. No Samsung Health, ative o modo de desenvolvedor: ⋮ → Configurações → Sobre o Samsung Health, toque 10 vezes na versão, abra \"Developer mode (Samsung Health Data SDK)\" e ligue \"Developer Mode for Data Read\".</string>
+
+    <!-- Notice: Samsung Health not ready -->
+    <string name="sdk_not_installed">O Samsung Health não está instalado.</string>
+    <string name="sdk_outdated">O Samsung Health está desatualizado. Atualize-o pela Galaxy Store ou Play Store.</string>
+    <string name="sdk_disabled">O Samsung Health está desativado nas configurações do Android.</string>
+    <string name="sdk_not_initialized">Abra o Samsung Health e conclua a configuração inicial (termos e conta).</string>
+    <string name="sdk_error">Não foi possível falar com o Samsung Health. Confira se o \"Developer Mode for Data Read\" está ligado.</string>
+    <string name="dev_mode_title">Modo de desenvolvedor</string>
+    <string name="sdk_dev_mode_hint">Para ler dados durante o desenvolvimento, o \"Developer Mode for Data Read\" precisa estar ligado no Samsung Health.</string>
+
+    <!-- Notice: permissions -->
+    <string name="permissions_missing_title">Faltam permissões</string>
+    <string name="permissions_missing_body">O Samsung Health ainda não liberou a leitura de: %1$s.</string>
+    <string name="list_separator">", "</string>
+    <string name="grant_permissions">Conceder permissões</string>
+
+    <!-- Notice: watch -->
+    <string name="watch_unreachable_title">Relógio fora de alcance</string>
+    <string name="watch_unreachable">Confira se o app Crossbeat está instalado no relógio, com o mesmo applicationId e a mesma assinatura desta bridge.</string>
+    <string name="check_again">Verificar de novo</string>
+
+    <!-- Last read, per data type -->
+    <string name="section_last_sync">Última leitura</string>
+    <string name="kind_sleep">Sono</string>
+    <string name="kind_spo2">SpO2</string>
+    <string name="kind_workout">Treinos</string>
+    <string name="kind_active_calories">Calorias ativas</string>
+    <string name="never_synced">Ainda não sincronizado</string>
+    <string name="time_today">Hoje, %1$s</string>
+    <string name="time_yesterday">Ontem, %1$s</string>
+    <string name="time_on_date">%1$s, %2$s</string>
+    <string name="status_with_detail">%1$s · %2$s</string>
+    <plurals name="items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="many">%1$d de itens</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
+    <plurals name="acked_of_read">
+        <item quantity="one">%1$d de %2$d confirmado</item>
+        <item quantity="many">%1$d de %2$d confirmados</item>
+        <item quantity="other">%1$d de %2$d confirmados</item>
+    </plurals>
+    <string name="watermark_at">Confirmado até %1$s</string>
+
+    <!-- Statuses -->
+    <string name="status_ok">Enviado e confirmado</string>
+    <string name="status_nothing_new">Nada novo</string>
+    <string name="status_sdk_unavailable">Samsung Health indisponível</string>
+    <string name="status_no_permission">Sem permissão</string>
+    <string name="status_read_failed">Falha ao ler do Samsung Health</string>
+    <string name="status_watch_unreachable">Relógio fora de alcance</string>
+    <string name="status_ack_timeout">O relógio não confirmou em 30 s</string>
+    <string name="status_send_failed">Falha ao enviar ao relógio</string>
+    <string name="status_partial_ack">Confirmação parcial; será reenviado</string>
+
+    <!-- Actions -->
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="syncing">Sincronizando…</string>
+</resources>

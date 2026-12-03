@@ -2,7 +2,7 @@
 
 ## O problema
 
-O Galaxy Watch 8 (Wear OS 6) só funciona oficialmente com Android:
+O Galaxy Watch 8 (Wear OS 7) só funciona oficialmente com Android:
 
 - A Samsung só oferece suporte ao iPhone nos Galaxy Watch com Tizen (Watch, Active, Active2, Watch3). Do Watch4 em diante, não há suporte a iOS.
 - A configuração inicial exige um Android com o Galaxy Wearable e uma conta Samsung. Não existe configuração sem celular nos modelos Wear OS.

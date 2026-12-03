@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Watch face "Crossbeat" (spec 006, US3). Watch Face Format packages have no code. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <application
+        android:hasCode="false"
+        android:label="@string/watch_face_name">
+
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <!-- Lowest format version with everything the face uses (Wear OS 4 and later). -->
+        <property
+            android:name="com.google.wear.watchface.format.version"
+            android:value="1" />
+    </application>
+</manifest>

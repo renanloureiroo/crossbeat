@@ -8,6 +8,7 @@
 
 # Android / Gradle (wear/, android-bridge/)
 .gradle/
+.kotlin/
 build/
 local.properties
 captures/
@@ -27,6 +28,7 @@ DerivedData/
 *.dSYM
 Pods/
 .build/
+.swiftpm/
 
 # Protobuf gerado
 protocol/gen/
@@ -35,3 +37,7 @@ protocol/gen/
 .env
 .env.*
 !.env.example
+
+# Registros brutos do protótipo da spec 001 (trazem identificadores de apps)
+prototypes/001-dual-link-validation/logs/*
+!prototypes/001-dual-link-validation/logs/.gitkeep

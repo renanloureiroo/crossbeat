@@ -2,8 +2,10 @@
 
 ## Princípios
 
-### I. Conexão dupla é inegociável
-O relógio permanece pareado oficialmente com o Android (Galaxy Wearable, Samsung Health, LTE, firmware). O Crossbeat adiciona a conexão com o iPhone; nunca a substitui. Nenhuma funcionalidade pode exigir desparear o relógio do Android.
+### I. Conexão dupla primeiro, sem sair do Android
+O relógio permanece pareado oficialmente com o Android (Galaxy Wearable, Samsung Health, LTE, firmware). Nenhuma funcionalidade pode exigir desparear o relógio do Android.
+
+A conexão simultânea com o Android e o iPhone é o objetivo e o diferencial do projeto: o Crossbeat adiciona a conexão com o iPhone, sem substituir a do Android. Se a validação em hardware mostrar que a conexão simultânea não funciona ou não fica estável, o plano B é a alternância fácil entre Android e iOS: o relógio fala com um celular por vez, e a troca é simples e rápida. Adotar o plano B exige o veredito da validação e uma ADR.
 
 ### II. Só apps do Crossbeat
 No relógio e nos celulares rodam apenas apps do Crossbeat. Merge, LibreWear e WearBridge são referência de estudo: nada de dependência, instalação ou cópia de código sem respeitar a licença.
@@ -25,7 +27,7 @@ Kotlin + Compose no Wear OS e no Android; Swift + SwiftUI no iOS. Não se introd
 
 ## Restrições técnicas
 
-- Alvo principal: Galaxy Watch 8 com Wear OS 6; iPhone com iOS 17 ou superior.
+- Alvo principal: Galaxy Watch 8 com Wear OS 7 (Android 17); iPhone com iOS 17 ou superior.
 - No iOS, BLE em background deve usar state restoration; no relógio, o link precisa sobreviver a reboot.
 - Gravações no HealthKit sempre com `HKMetadataKeySyncIdentifier` e `HKMetadataKeySyncVersion`.
 - Permissões são pedidas sob demanda, com explicação ao usuário.
@@ -41,4 +43,9 @@ Kotlin + Compose no Wear OS e no Android; Swift + SwiftUI no iOS. Não se introd
 
 Esta constituição prevalece sobre outras práticas do repositório. Alterações exigem PR com justificativa e atualização da versão abaixo (semver: MAJOR para remoção ou redefinição de princípio, MINOR para princípio novo, PATCH para ajuste de texto).
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-26 | **Last Amended**: 2026-11-26
+**Version**: 2.0.1 | **Ratified**: 2026-11-26 | **Last Amended**: 2026-11-27
+
+### Histórico de emendas
+
+- **2.0.1 (2026-11-27)**: o alvo principal passou de Wear OS 6 para Wear OS 7 (Android 17), versão instalada no Galaxy Watch 8 pelo One UI 9 Watch. Ajuste de restrição técnica, sem mudança de princípio.
+- **2.0.0 (2026-11-26)**: o princípio I deixou de tratar a conexão simultânea como inegociável. Ela continua sendo o objetivo, e a alternância entre Android e iOS passou a ser o plano B caso a validação em hardware a reprove. Não desparear o relógio do Android continua valendo nos dois casos. Motivo: o projeto não deve ser abandonado se a hipótese falhar.

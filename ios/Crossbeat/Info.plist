@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>O Crossbeat usa o Bluetooth para manter a conexão com o seu Galaxy Watch.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>O Crossbeat grava no app Saúde os dados medidos pelo seu Galaxy Watch.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>O Crossbeat lê o que já gravou no app Saúde para não duplicar dados.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>O Crossbeat abre a câmera para você tirar fotos pelo relógio.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>O Crossbeat salva na Fototeca as fotos tiradas pelo relógio.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>O Crossbeat envia ao relógio os contatos do grupo que você escolher.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>SpaceGrotesk.ttf</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-peripheral</string>
+		<string>bluetooth-central</string>
+		<string>audio</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Watch face "Crossbeat" (spec 006, US3): the mark, the time, the date and two complications.
+  Watch Face Format version 1. Colors are the identity tokens of spec 006; the mark uses the
+  numbers of the launcher icon (1024 design space, scale 0.16, centered at 225, 104).
+  Ambient mode: thinner time and the outline of the mark only.
+-->
+<WatchFace width="450" height="450">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="10:08:32" />
+    <Scene backgroundColor="#FF000000">
+
+        <!-- The mark: iPhone ring (blue), Android ring (orange) and the pulse across both. -->
+        <Group name="mark" x="0" y="0" width="450" height="450">
+            <PartDraw name="mark_color" x="0" y="0" width="450" height="450">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Ellipse x="171.2" y="66.2" width="75.5" height="75.5">
+                    <Stroke color="#FF4F8CFF" thickness="11" />
+                </Ellipse>
+                <Ellipse x="203.2" y="66.2" width="75.5" height="75.5">
+                    <Stroke color="#FFFF7A45" thickness="11" />
+                </Ellipse>
+                <Line startX="167.1" startY="104.0" endX="205.8" endY="104.0">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+                <Line startX="205.8" startY="104.0" endX="212.8" endY="89.0">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+                <Line startX="212.8" startY="89.0" endX="222.1" endY="124.5">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+                <Line startX="222.1" startY="124.5" endX="230.8" endY="74.9">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+                <Line startX="230.8" startY="74.9" endX="238.4" endY="114.9">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+                <Line startX="238.4" startY="114.9" endX="243.6" endY="104.0">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+                <Line startX="243.6" startY="104.0" endX="282.9" endY="104.0">
+                    <Stroke color="#FFFFFFFF" thickness="9" cap="ROUND" />
+                </Line>
+            </PartDraw>
+            <PartDraw name="mark_outline" x="0" y="0" width="450" height="450" alpha="0">
+                <Variant mode="AMBIENT" target="alpha" value="255" />
+                <Ellipse x="171.2" y="66.2" width="75.5" height="75.5">
+                    <Stroke color="#FF8F98AA" thickness="2" />
+                </Ellipse>
+                <Ellipse x="203.2" y="66.2" width="75.5" height="75.5">
+                    <Stroke color="#FF8F98AA" thickness="2" />
+                </Ellipse>
+                <Line startX="167.1" startY="104.0" endX="205.8" endY="104.0">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+                <Line startX="205.8" startY="104.0" endX="212.8" endY="89.0">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+                <Line startX="212.8" startY="89.0" endX="222.1" endY="124.5">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+                <Line startX="222.1" startY="124.5" endX="230.8" endY="74.9">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+                <Line startX="230.8" startY="74.9" endX="238.4" endY="114.9">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+                <Line startX="238.4" startY="114.9" endX="243.6" endY="104.0">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+                <Line startX="243.6" startY="104.0" endX="282.9" endY="104.0">
+                    <Stroke color="#FFB4BCCB" thickness="2" cap="ROUND" />
+                </Line>
+            </PartDraw>
+        </Group>
+
+        <!-- Time: follows the 12/24 h setting of the watch. -->
+        <DigitalClock x="0" y="152" width="450" height="130">
+            <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="450" height="130" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Font family="space_grotesk_bold" size="124" color="#FFF2F4F8" />
+            </TimeText>
+            <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="450" height="130" alpha="0">
+                <Variant mode="AMBIENT" target="alpha" value="255" />
+                <Font family="space_grotesk_medium" size="124" color="#FFB4BCCB" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- Date: short weekday, day and short month, in the language of the watch. -->
+        <PartText name="date" x="75" y="276" width="300" height="34">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Text align="CENTER">
+                <Font family="space_grotesk_medium" size="26" color="#FFB4BCCB">
+                    <Upper>
+                        <Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+
+        <!-- Where the complications sit: a dim ring stays when a slot has nothing to show. -->
+        <Group name="slot_places" x="0" y="0" width="450" height="450">
+            <PartDraw name="slot_rings" x="0" y="0" width="450" height="450">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Ellipse x="118" y="315" width="98" height="98">
+                    <Stroke color="#FF2A3247" thickness="4" />
+                </Ellipse>
+                <Ellipse x="234" y="315" width="98" height="98">
+                    <Stroke color="#FF2A3247" thickness="4" />
+                </Ellipse>
+            </PartDraw>
+        </Group>
+
+        <ComplicationSlot x="115" y="312" width="104" height="104" slotId="0" name="slot_left" displayName="slot_left" supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <!-- Battery of the iPhone, from the Crossbeat watch app; the watch battery if it is not installed. -->
+            <DefaultProviderPolicy
+                primaryProvider="com.renanloureiroo.crossbeat/dev.crossbeat.wear.extras.PhoneBatteryComplicationService"
+                primaryProviderType="RANGED_VALUE"
+                defaultSystemProvider="WATCH_BATTERY"
+                defaultSystemProviderType="RANGED_VALUE" />
+            <BoundingOval x="0" y="0" width="104" height="104" />
+            <Complication type="RANGED_VALUE">
+                <PartDraw x="0" y="0" width="104" height="104">
+                    <Arc centerX="52" centerY="52" width="96" height="96" startAngle="-140" endAngle="140">
+                        <Stroke color="#FF2A3247" thickness="6" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="52" centerY="52" width="96" height="96" startAngle="-140" endAngle="140">
+                        <Stroke color="#FF4F8CFF" thickness="6" cap="ROUND" />
+                        <Transform target="endAngle" value="-140 + 280 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0, 1)" />
+                    </Arc>
+                </PartDraw>
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasImage"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasImage">
+                        <PartImage x="39" y="15" width="26" height="26" tintColor="#FF4F8CFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="14" y="43" width="76" height="32">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="24" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText x="14" y="36" width="76" height="32">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="24" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="SHORT_TEXT">
+                <PartDraw x="0" y="0" width="104" height="104">
+                    <Ellipse x="3" y="3" width="98" height="98">
+                        <Stroke color="#FF4F8CFF" thickness="4" />
+                    </Ellipse>
+                </PartDraw>
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasImage"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasImage">
+                        <PartImage x="38" y="14" width="28" height="28" tintColor="#FF4F8CFF">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="8" y="45" width="88" height="30">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="24" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <PartText x="16" y="21" width="72" height="20">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="14" color="#FFB4BCCB">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="8" y="45" width="88" height="30">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="24" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText x="8" y="37" width="88" height="30">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="24" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+        </ComplicationSlot>
+
+        <ComplicationSlot x="231" y="312" width="104" height="104" slotId="1" name="slot_right" displayName="slot_right" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <!--
+              Link with the iPhone, from the Crossbeat watch app; the step count if it is not installed.
+              SHORT_TEXT is the default type: on the Wear OS 7 emulator the runtime skipped this provider
+              when MONOCHROMATIC_IMAGE was asked as the default.
+            -->
+            <DefaultProviderPolicy
+                primaryProvider="com.renanloureiroo.crossbeat/dev.crossbeat.wear.extras.LinkStatusComplicationService"
+                primaryProviderType="SHORT_TEXT"
+                defaultSystemProvider="STEP_COUNT"
+                defaultSystemProviderType="SHORT_TEXT" />
+            <BoundingOval x="0" y="0" width="104" height="104" />
+            <Complication type="SHORT_TEXT">
+                <PartDraw x="0" y="0" width="104" height="104">
+                    <Ellipse x="3" y="3" width="98" height="98">
+                        <Stroke color="#FFFF7A45" thickness="4" />
+                    </Ellipse>
+                </PartDraw>
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasImage"><![CDATA[[COMPLICATION.MONOCHROMATIC_IMAGE] != null]]></Expression>
+                        <Expression name="hasTitle"><![CDATA[[COMPLICATION.TITLE] != null]]></Expression>
+                    </Expressions>
+                    <Compare expression="hasImage">
+                        <PartImage x="38" y="14" width="28" height="28" tintColor="#FFFF7A45">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="8" y="45" width="88" height="30">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="15" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Compare expression="hasTitle">
+                        <PartText x="16" y="21" width="72" height="20">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="14" color="#FFB4BCCB">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="8" y="45" width="88" height="30">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="15" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <PartText x="8" y="37" width="88" height="30">
+                            <Text align="CENTER" ellipsis="TRUE">
+                                <Font family="space_grotesk_medium" size="15" color="#FFF2F4F8">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartDraw x="0" y="0" width="104" height="104">
+                    <Ellipse x="3" y="3" width="98" height="98">
+                        <Stroke color="#FFFF7A45" thickness="4" />
+                    </Ellipse>
+                </PartDraw>
+                <PartImage x="30" y="30" width="44" height="44" tintColor="#FFF2F4F8">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+    </Scene>
+</WatchFace>

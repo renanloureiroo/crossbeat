@@ -1,0 +1,5 @@
+<resources>
+    <color name="launcher_background">#141A2B</color>
+    <!-- Window background before Compose draws; same value as CrossbeatColors.Night. -->
+    <color name="window_background">#0B0F1A</color>
+</resources>

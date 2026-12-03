@@ -2,11 +2,11 @@
 
 > *Cross-platform* + *heartbeat*: dois sistemas, um pulso.
 
-Crossbeat é um projeto open source para usar um **Galaxy Watch 8 (Wear OS 6)** com **iPhone e Android ao mesmo tempo**.
+Crossbeat é um projeto open source para usar um **Galaxy Watch 8 (Wear OS 7)** com **iPhone e Android ao mesmo tempo**.
 
 O relógio continua pareado normalmente com o Android (Galaxy Wearable + Samsung Health) e, em paralelo, mantém uma conexão Bluetooth Low Energy (BLE) com o iPhone. Pelo iPhone, ele recebe notificações, controla chamadas e música e sincroniza dados de saúde com o Apple Health.
 
-> **Status:** estágio inicial. Ainda não há código funcional; o primeiro passo é validar a conexão dupla no hardware.
+> **Status:** em desenvolvimento. A conexão dupla foi validada no hardware ([veredito](specs/001-dual-link-validation/evidence/verdict.md)), e os três apps têm a primeira versão de todos os recursos abaixo, ainda sem validação de uso diário no hardware.
 
 ## Por que existe
 
@@ -21,7 +21,10 @@ A Samsung só oferece suporte ao iPhone nos Galaxy Watch antigos com Tizen (Watc
 | Controle de música | AMS (nativo do iOS) |
 | FC, passos, calorias, distância → Apple Health | Health Services → app iOS → HealthKit |
 | Sono, SpO2, treinos do Samsung Health → Apple Health | android-bridge → relógio → app iOS |
-| Buscar aparelho, câmera, contatos, filtros por app | Serviço GATT do Crossbeat |
+| Disparo da Câmera da Apple pelo relógio | AMS (comando de volume, que a Câmera trata como disparo) |
+| Câmera com preview no relógio, buscar aparelho, contatos, filtros por app, bateria | Serviço GATT do Crossbeat |
+| Calorias ativas do Samsung Health → Apple Health | android-bridge → relógio → app iOS |
+| Mostrador e complicações (bateria do iPhone, conexão) | App do relógio e pacote de mostrador |
 
 ## Como funciona (resumo)
 
@@ -55,7 +58,8 @@ crossbeat/
 ├── wear/             App Wear OS (Kotlin + Compose): o coração do projeto
 ├── ios/              App iOS (Swift + SwiftUI): HealthKit e recursos extras
 ├── android-bridge/   App Android (Kotlin): lê o Samsung Health Data SDK
-├── protocol/         Protocolo do serviço GATT do Crossbeat (protobuf + framing)
+├── protocol/         Protocolo do Crossbeat (protobuf, framing e vetores de teste)
+├── store/            Fichas e mídias das lojas
 ├── specs/            Specs de funcionalidades (Spec Kit)
 ├── docs/             Documentação e ADRs
 └── .specify/         Configuração do Spec Kit e constituição do projeto
@@ -78,6 +82,7 @@ crossbeat/
 - **Sem servidor.** O relógio é o hub entre Android e iPhone.
 - **Spec-first.** Toda funcionalidade começa por uma spec, com o [Spec Kit](https://github.com/github/spec-kit).
 - **Riscos primeiro.** Hipóteses técnicas arriscadas são validadas em protótipos descartáveis antes de virar produto.
+- **Nativo onde a plataforma permite.** Notificações, chamadas, música, tiles, complicações, Siri e o app Câmera usam as superfícies do próprio sistema; telas do Crossbeat só para o que elas não cobrem.
 
 ## Licença
 
